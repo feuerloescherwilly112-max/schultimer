@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b12">
+  <title>Schultimer – Schulzeit in Bayern</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <button id="settingsBtn" class="outline-btn">Schulzeiten</button>
+    <div class="top-actions">
+      <button id="themeBtn" class="icon-btn" aria-label="Design wechseln">☼</button>
+      <button id="fullscreenBtn" class="outline-btn">Vollbild</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="timer-section">
+      <p class="eyebrow">Schulzeit in Bayern</p>
+      <p class="countdown-label">Countdown bis</p>
+      <h1>Schultimer</h1>
+
+      <div class="clock" id="clock">
+        <div class="time-unit">
+          <div class="flip-card"><span id="days">00</span></div>
+          <span class="unit-label">Tage</span>
+        </div>
+        <div class="time-unit">
+          <div class="flip-card"><span id="hours">00</span></div>
+          <span class="unit-label">Stunden</span>
+        </div>
+        <div class="time-unit">
+          <div class="flip-card"><span id="minutes">00</span></div>
+          <span class="unit-label">Minuten</span>
+        </div>
+        <div class="time-unit">
+          <div class="flip-card"><span id="seconds">00</span></div>
+          <span class="unit-label">Sekunden</span>
+        </div>
+      </div>
+
+      <p id="targetInfo" class="target-info">Nächster Schulschluss wird berechnet ...</p>
+    </section>
+
+    <section class="calendar-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">BAYERN</p>
+          <h2>Ferienkalender</h2>
+          <p>Ferientermine bis September 2030</p>
+        </div>
+        <div class="calendar-controls">
+          <button id="prevMonth" class="icon-btn">‹</button>
+          <strong id="monthName"></strong>
+          <button id="nextMonth" class="icon-btn">›</button>
+        </div>
+      </div>
+
+      <div class="calendar" id="calendar">
+        <div class="weekdays">
+          <span>Mo</span><span>Di</span><span>Mi</span>
+          <span>Do</span><span>Fr</span><span>Sa</span><span>So</span>
+        </div>
+        <div class="calendar-days" id="calendarDays"></div>
+      </div>
+      <div class="legend">
+        <span><i class="holiday-dot"></i> Schulferien</span>
+        <span><i class="today-dot"></i> Heute</span>
+      </div>
+    </section>
+
+    <section class="holiday-list">
+      <h2>Nächste Ferien</h2>
+      <div id="nextHolidays"></div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="#impressum">Impressum</a>
+    <a href="#datenschutz">Datenschutz</a>
+    <button id="moreBtn">Mehr</button>
+    <div id="moreLinks" class="more-links">
+      <a href="#lern">Lernbereich</a>
+      <a href="#ferien">Ferienkalender</a>
+    </div>
+    <p>Schultimer · Schulzeit in Bayern</p>
+  </footer>
+
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal">
+      <div class="modal-heading">
+        <div>
+          <p class="eyebrow">EINSTELLUNGEN</p>
+          <h2>Schulzeiten</h2>
+        </div>
+        <button id="closeModal" class="icon-btn">×</button>
+      </div>
+
+      <p>Wähle die Tage, an denen du bis 15:30 Uhr Schule hast. An allen anderen Schultagen ist um 13:05 Uhr Schluss.</p>
+
+      <div id="weekdayOptions" class="weekday-options"></div>
+
+      <div class="modal-actions">
+        <button id="cancelSettings" class="outline-btn">Abbrechen</button>
+        <button id="saveSettings" class="primary-btn">Speichern</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
